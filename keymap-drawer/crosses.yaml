@@ -40,8 +40,8 @@ layers:
   Lower:
   - '!'
   - PrtSc
-  - {h: '5', s: '$$mdi:bluetooth-connect$$'}
-  - {h: '4', s: '$$mdi:bluetooth-connect$$'}
+  - '&bt_sel_4'
+  - '&bt_sel_3'
   - '%'
   - {t: '$$mdi:bluetooth-off$$', h: clear}
   - F7
@@ -116,7 +116,7 @@ layers:
   - Home
   - $$mdi:arrow-up-bold$$
   - End
-  - {h: '3', s: '$$mdi:bluetooth-connect$$'}
+  - '&bt_sel_2'
   - $$mdi:transfer-up$$
   - '['
   - ']'
@@ -126,7 +126,7 @@ layers:
   - $$mdi:arrow-left-bold$$
   - $$mdi:arrow-down-bold$$
   - $$mdi:arrow-right-bold$$
-  - {h: '2', s: '$$mdi:bluetooth-connect$$'}
+  - '&bt_sel_1'
   - $$mdi:transfer-down$$
   - (
   - )
@@ -136,7 +136,7 @@ layers:
   - {t: '$$mdi:mouse$$', h: middle}
   - {t: '$$mdi:mouse-right-click$$', h: right}
   - {t: '$$mdi:mouse-left-click$$', h: left}
-  - {h: '1', s: '$$mdi:bluetooth-connect$$'}
+  - '&bt_sel_0'
   - {t: '$$mdi:lock-open-variant$$', h: studio}
   - '{'
   - '}'
