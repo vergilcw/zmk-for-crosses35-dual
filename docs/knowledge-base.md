@@ -175,6 +175,27 @@ Kept as-is so the codified keymap matches the device; review in Phase 2.
   `.west-workspace/build/right/zephyr/.config` has `CONFIG_ZMK_STUDIO_TRANSPORT_UART=y`; CI builds
   (`build.yaml`) were never affected.
 
+## BLE profile switching and range flapping (2026-11-26)
+
+How ZMK (pinned `ac7f75b8`) behaves, read from `app/src/ble.c`:
+
+- `&bt BT_SEL n` only changes the active profile; it does **not** disconnect the previous host. Reports go only to the
+  active profile's link, but the old host still sees a connected keyboard (iOS then hides its on-screen keyboard).
+- Whenever the active profile isn't connected, the keyboard advertises connectable to *anyone* (directed advertising
+  is commented out upstream), so any bonded host can reconnect, selected or not. The keyboard never reconnects itself.
+- Symptom 1 (iPhone still "connected" after switching): fixed by the `bt_sel_0..4` macros in `crosses.keymap`
+  (`BT_SEL n` + `BT_DISC` for the other four). Tradeoff: switching back waits for the host to reconnect; to roll
+  back, point the four `&bt_sel_N` bindings (Lower: 3/4, Mouse: 0/1/2) back at `&bt BT_SEL N`. Not sticky: while the
+  active host is away, a bonded phone can still reconnect. A real fix needs a ZMK patch (filter accept list).
+- Symptom 2 (osprey connect/disconnect loop out of range): link drops at the 4 s supervision timeout, the keyboard
+  re-advertises, BlueZ reconnects, repeat. The shield sets `BT_CTLR_PHY_2M=y`, overriding the default-off from
+  `ZMK_BLE_EXPERIMENTAL_CONN`; 2M has less range, so `config/crosses.conf` now sets it to `n` (verified in the
+  resolved `.config` of both halves).
+- Other ideas, untried: `BT_DISC` / sleep when leaving the room, a longer `BT_PERIPHERAL_PREF_TIMEOUT`, BlueZ tuning
+  on osprey. Whether `BT_CTLR_TX_PWR_DYNAMIC_CONTROL` lowers real TX power is unverified.
+- Hardware result: *pending*. Studio-saved bindings override these keymap edits; run *Restore Stock Settings* after
+  flashing.
+
 ## Decision log
 
 - **2026-10-10** — Keymap exported from Studio and codified verbatim (no "fixes") so the first flash is a

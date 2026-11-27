@@ -124,6 +124,43 @@
         };
     };
 
+    /*
+     * Select BT profile N *and* drop the BT links to the other profiles. Plain `&bt BT_SEL` leaves the old host
+     * connected, so e.g. an iPhone keeps treating the keyboard as attached and hides its on-screen keyboard.
+     * Tradeoff: switching back has to wait for the host to reconnect. Roll back by using `&bt BT_SEL n` directly.
+     */
+    macros {
+        bt_sel_0: bt_sel_0 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &bt BT_SEL 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3 &bt BT_DISC 4>;
+        };
+
+        bt_sel_1: bt_sel_1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &bt BT_SEL 1 &bt BT_DISC 0 &bt BT_DISC 2 &bt BT_DISC 3 &bt BT_DISC 4>;
+        };
+
+        bt_sel_2: bt_sel_2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &bt BT_SEL 2 &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 3 &bt BT_DISC 4>;
+        };
+
+        bt_sel_3: bt_sel_3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &bt BT_SEL 3 &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 4>;
+        };
+
+        bt_sel_4: bt_sel_4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_tap &bt BT_SEL 4 &bt BT_DISC 0 &bt BT_DISC 1 &bt BT_DISC 2 &bt BT_DISC 3>;
+        };
+    };
+
     /* J+K and D+F -> Esc ("just kidding"). Idle guard keeps fast rolls through the pairs from firing it. */
     combos {
         compatible = "zmk,combos";
@@ -159,7 +196,7 @@
         lower_layer {
             display-name = "Lower";
             bindings = <
-&kp LS(N1)    &kp PSCRN     &bt BT_SEL 4  &bt BT_SEL 3  &kp LS(N5)    &bt BT_CLR    &kp F7  &kp F8  &kp F9  &kp F10
+&kp LS(N1)    &kp PSCRN     &bt_sel_4     &bt_sel_3     &kp LS(N5)    &bt BT_CLR    &kp F7  &kp F8  &kp F9  &kp F10
 &kp N1        &kp C_PREV    &kp C_PP      &kp C_NEXT    &kp N5        &none         &kp F4  &kp F5  &kp F6  &kp F11
 &kp C_BRI_DN  &kp C_VOL_DN  &kp C_MUTE    &kp C_VOL_UP  &kp C_BRI_UP  &out OUT_TOG  &kp F1  &kp F2  &kp F3  &kp F12
                             &trans  &trans  &trans  &trans  &trans  &trans
@@ -179,9 +216,9 @@
         mouse_layer {
             display-name = "Mouse";
             bindings = <
-&kp PG_UP  &kp HOME   &kp UP     &kp END    &bt BT_SEL 2  &kp PG_UP       &kp LBKT      &kp RBKT      &none    &kp EQUAL
-&kp PG_DN  &kp LEFT   &kp DOWN   &kp RIGHT  &bt BT_SEL 1  &kp PG_DN       &kp LS(N9)    &kp LS(N0)    &kp SQT  &kp LS(SQT)
-&kp LALT   &mkp MCLK  &mkp RCLK  &mkp LCLK  &bt BT_SEL 0  &studio_unlock  &kp LS(LBKT)  &kp LS(RBKT)  &none    &kp LS(MINUS)
+&kp PG_UP  &kp HOME   &kp UP     &kp END    &bt_sel_2     &kp PG_UP       &kp LBKT      &kp RBKT      &none    &kp EQUAL
+&kp PG_DN  &kp LEFT   &kp DOWN   &kp RIGHT  &bt_sel_1     &kp PG_DN       &kp LS(N9)    &kp LS(N0)    &kp SQT  &kp LS(SQT)
+&kp LALT   &mkp MCLK  &mkp RCLK  &mkp LCLK  &bt_sel_0     &studio_unlock  &kp LS(LBKT)  &kp LS(RBKT)  &none    &kp LS(MINUS)
                       &none  &kp LSHFT  &none  &kp RET  &kp SPACE  &trans
             >;
         };

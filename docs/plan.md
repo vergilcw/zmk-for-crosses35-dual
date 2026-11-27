@@ -101,6 +101,8 @@ Keyboard is mostly stable, so this comes after features; collect evidence opport
       `CONFIG_ZMK_BLE_EXPERIMENTAL_FEATURES`, `BT_PERIPHERAL_PREF_MAX_INT=6`, `BT_CTLR_TX_PWR_DYNAMIC_CONTROL`,
       `ZMK_BLE_MOUSE_REPORT_QUEUE_SIZE=1`, sleep vs `force-awake` trackballs, report-rate limiter.
       Compare with upstream zmk-for-crosses `crosses.conf` (larger BT buffers, `ZMK_BLE_EXPERIMENTAL_CONN`).
+- [~] BT profile switch now disconnects other hosts (`bt_sel_N` macros) and 2M PHY is off — flashed? hardware test pending;
+      see knowledge base "BLE profile switching and range flapping" (2026-11-26).
 - [ ] Add explicit `&out OUT_USB` / `&out OUT_BLE` keys and `&sys_reset` / `&bootloader` on a safe layer so
       recovery doesn't require a power-cycle.
 - [ ] Change one variable at a time; log each experiment + outcome in the knowledge base.
