@@ -23,7 +23,7 @@ marked *unverified*.
 
 | Path | What |
 | --- | --- |
-| `config/crosses.keymap` | The keymap (source of truth). Layers: Base, Lower, Raise, Mouse. |
+| `config/crosses.keymap` | The keymap (source of truth). Layers: Base, Lower, Raise, Nav, LMouse, RMouse. |
 | `config/crosses.conf` | User Kconfig overrides (applies to both halves). |
 | `config/west.yml` | West manifest: pinned ZMK + `cb-zmk-keebs` (shield, drivers). |
 | `config/info.json` | QMK-style physical layout used by keymap-drawer. |
@@ -63,7 +63,7 @@ queries, local docker builds (mind disk space, see knowledge base).
   `nix shell nixpkgs#<pkg> -c ...`. Don't set `XDG_CACHE_HOME` around `nix`
   itself (it spills nix's cache into the repo).
 - **Keymap edits:** keep the 10/10/10/6 grid alignment, use the layer
-  `#define`s (`BASE`, `LOWER`, `RAISE`, `MOUSE`), and after editing re-render
+  `#define`s (`BASE`, `LOWER`, `RAISE`, `NAV`), and after editing re-render
   with keymap-drawer (CI does it on push too).
 - **ZMK version:** ZMK is pinned to a commit on `main` (Zephyr 4.1 era). Check
   docs for that era, not the v0.3 docs, when using newer features

@@ -19,7 +19,7 @@
 #define BASE  0
 #define LOWER 1
 #define RAISE 2
-#define MOUSE  3
+#define NAV    3
 #define LMOUSE 4
 #define RMOUSE 5
 
@@ -30,7 +30,7 @@
  *   Base           pointer, rot 45 CCW           vertical-only scroll, 0 deg
  *   Lower          vertical-only scroll, 0 deg   vertical-only scroll, 0 deg
  *   Raise          snipe (1/4), rot 45 CCW       horizontal-only scroll, rot 45 CW
- *   Mouse/RMouse   pointer, rot 45 CCW           vertical-only scroll, 0 deg
+ *   Nav/RMouse     pointer, rot 45 CCW           vertical-only scroll, 0 deg
  *
  * Right-ball Lower scroll is Y-inverted; the left ball's plain scroll is not, because its sensor reads
  * both axes flipped (hardware tests, 2026-10-24/25).
@@ -68,7 +68,7 @@
     input-processors = <&zip_ble_report_rate_limit>;
 };
 
-/* Base/Lower/Mouse/RMouse: unrotated vertical-only scroll. LMouse and Raise: rotate -> stage 2. */
+/* Base/Lower/Nav/RMouse: unrotated vertical-only scroll. LMouse and Raise: rotate -> stage 2. */
 &trackball_peripheral_listener {
     input-processors = <&zip_x_scaler 0 1>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 32>;
 
@@ -189,7 +189,7 @@
 &kp Q       &kp W        &kp E         &kp R        &kp T  &kp Y  &kp U        &kp I             &kp O          &kp P
 &kp A       &kp S        &kp D         &kp F        &kp G  &kp H  &kp J        &kp K             &kp L          &kp SEMI
 &mt LALT Z  &mt LSHFT X  &lt LMOUSE C  &lt LOWER V  &kp B  &kp N  &lt LOWER M  &lt RMOUSE COMMA  &mt LSHFT DOT  &mt LALT FSLH
-                         &lt MOUSE TAB  &mt LSHFT BSPC  &lt LOWER DEL  &mt LCTRL RET  &lt RAISE SPACE  &kp LGUI
+                         &lt NAV TAB    &mt LSHFT BSPC  &lt LOWER DEL  &mt LCTRL RET  &lt RAISE SPACE  &kp LGUI
             >;
         };
 
@@ -213,8 +213,8 @@
             >;
         };
 
-        mouse_layer {
-            display-name = "Mouse";
+        nav_layer {
+            display-name = "Nav";
             bindings = <
 &kp PG_UP  &kp HOME   &kp UP     &kp END    &bt_sel_2     &kp PG_UP       &kp LBKT      &kp RBKT      &none    &kp EQUAL
 &kp PG_DN  &kp LEFT   &kp DOWN   &kp RIGHT  &bt_sel_1     &kp PG_DN       &kp LS(N9)    &kp LS(N0)    &kp SQT  &kp LS(SQT)

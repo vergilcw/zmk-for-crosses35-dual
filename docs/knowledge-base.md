@@ -204,3 +204,5 @@ How ZMK (pinned `ac7f75b8`) behaves, read from `app/src/ble.c`:
   stable enough day-to-day (user decision).
 - **2026-10-10** — ZMK tooling installed system-wide via the user's NixOS config rather than a repo devShell
   (user decision).
+- **2026-12-28** — The Mouse layer is now called Nav (user decision), because it mostly holds arrows, paging and brackets. Only
+  the name changed; LMouse and RMouse keep theirs. Earlier entries still say Mouse.
