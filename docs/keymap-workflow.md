@@ -5,7 +5,7 @@ experiments; anything worth keeping gets exported and codified here.
 
 ## Edit → render → build
 
-1. Edit `config/crosses.keymap` (keep the grid aligned; use `BASE`/`LOWER`/`RAISE`/`MOUSE`).
+1. Edit `config/crosses.keymap` (keep the grid aligned; use `BASE`/`LOWER`/`RAISE`/`NAV`).
 2. Render locally (optional — CI does this on push):
 
    ```fish
@@ -30,7 +30,7 @@ the compiled keymap. After flashing a keymap change, run *Restore Stock Settings
 
 ## Exporting the live keymap from the device
 
-Read-only; needs the right half on USB and unlocked (press `&studio_unlock`, Mouse layer → N position).
+Read-only; needs the right half on USB and unlocked (press `&studio_unlock`, Nav layer → N position).
 
 ```fish
 # from the repo root

@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Split role | **Central** (talks to host, USB + BLE) | Peripheral (talks only to right half) |
 | ZMK Studio | Yes (`studio-rpc-usb-uart` snippet, `CONFIG_ZMK_STUDIO=y`) | No |
-| Trackball | PMW3610, CPI 800, `force-high-performance` → rotated 45° CCW; **pointer** (Base/Mouse), see "Trackball behaviour by layer" | PMW3610, CPI 600 → **scroll**, vertical only (horizontal-only while Lower/Raise held), rotated 45° CW; (`zip_xy_to_scroll_mapper` + `zip_scroll_scaler 1 32`) |
+| Trackball | PMW3610, CPI 800, `force-high-performance` → rotated 45° CCW; **pointer** (Base/Nav), see "Trackball behaviour by layer" | PMW3610, CPI 600 → **scroll**, vertical only (horizontal-only while Lower/Raise held), rotated 45° CW; (`zip_xy_to_scroll_mapper` + `zip_scroll_scaler 1 32`) |
 | USB name | `Crosses BT` (`/dev/serial/by-id/usb-ZMK_Project_Crosses_BT_*`) | — |
 | Artifact | `crosses_35_right` | `crosses_35_left` |
 
@@ -52,14 +52,14 @@ Snapshot of the inherited shield settings (2026-10-10, `cb-zmk-keebs` HEAD `d9e6
 | Base | pointer, rotated 45° CCW | vertical-only scroll, unrotated |
 | Lower (hold `Del`, `V` or `M`) | vertical-only scroll, unrotated | vertical-only scroll, unrotated |
 | Raise | snipe (¼ speed), rotated 45° CCW | horizontal-only scroll, rotated 45° CW |
-| Mouse (hold `Tab`) / RMouse (hold `,`) | pointer, rotated 45° CCW | vertical-only scroll, unrotated |
+| Nav (hold `Tab`) / RMouse (hold `,`) | pointer, rotated 45° CCW | vertical-only scroll, unrotated |
 | LMouse (hold `C`) | pointer, rotated 45° CCW | pointer, rotated 45° CW (module angle 135, see KB) |
 
-LMouse (left-handed mouse): left thumbs are M3/M2/M1 = Tab-pos / Shift-pos / Del-pos; the right half has the Mouse-layer
+LMouse (left-handed mouse): left thumbs are M3/M2/M1 = Tab-pos / Shift-pos / Del-pos; the right half has the Nav-layer
 nav cluster (Home ↑ End / ← ↓ → in the same left-to-right order, not mirrored, index finger = ←/Home) with clicks on the
 bottom row (index = LCLK, then RCLK, MCLK). On LMouse the `V` position and on RMouse the `M` position are `&mo LOWER`, so hold `C` then `V` (or `,` then `M`) scrolls both
 balls while the pointer-layer keys keep working (Lower is a lower layer index, so LMouse/RMouse `&none`/clicks still win; the
-listeners list the Lower child first). RMouse: right thumbs are LCLK/RCLK/MCLK and the left half has the Mouse layer's
+listeners list the Lower child first). RMouse: right thumbs are LCLK/RCLK/MCLK and the left half has the Nav layer's
 cluster and clicks (index = LCLK, then RCLK, MCLK to the left) without its Bluetooth keys. Everything else is `&none`. The goal is one scheme that can be copied to the
 single-trackball unibody boards.
 
